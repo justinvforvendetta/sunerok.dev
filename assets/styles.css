@@ -513,27 +513,13 @@ button {
   margin-top: 0;
 }
 
-.audit-preview {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.7rem;
-  margin: 1rem 0 0;
-}
-
-.audit-chain,
 .audit-status {
   padding: 0.3rem 0.65rem;
   border-radius: 999px;
-  border: 1px solid rgba(125, 249, 255, 0.3);
-  color: var(--cyan);
+  border: 1px solid rgba(255, 212, 107, 0.35);
+  color: var(--gold);
   font-family: "IBM Plex Mono", monospace;
   font-size: 0.75rem;
-}
-
-.audit-status {
-  border-color: rgba(255, 212, 107, 0.35);
-  color: var(--gold);
   white-space: nowrap;
 }
 
