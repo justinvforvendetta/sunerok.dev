@@ -513,6 +513,21 @@ button {
   margin-top: 0;
 }
 
+.inline-link {
+  color: var(--cyan);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.inline-link:hover {
+  color: var(--gold);
+}
+
+.inline-link:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+
 .audit-status {
   padding: 0.3rem 0.65rem;
   border-radius: 999px;
