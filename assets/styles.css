@@ -499,6 +499,141 @@ button {
   box-shadow: 0 0 24px rgba(255, 154, 60, 0.14);
 }
 
+.audits-intro,
+.audit-token-card {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.audits-intro .muted {
+  margin-top: 0;
+}
+
+.audit-preview {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin: 1rem 0 0;
+}
+
+.audit-chain,
+.audit-status {
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid rgba(125, 249, 255, 0.3);
+  color: var(--cyan);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.75rem;
+}
+
+.audit-status {
+  border-color: rgba(255, 212, 107, 0.35);
+  color: var(--gold);
+  white-space: nowrap;
+}
+
+.audit-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  flex-shrink: 0;
+  padding: 0.8rem 1.2rem;
+  border: 1px solid rgba(125, 249, 255, 0.5);
+  border-radius: 1rem;
+  background: rgba(125, 249, 255, 0.1);
+  color: var(--cyan);
+  font-weight: 700;
+  transition: background 180ms ease, transform 180ms ease;
+}
+
+.audit-cta:hover {
+  background: rgba(125, 249, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+.audit-cta:focus-visible,
+.page-nav a:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 4px;
+}
+
+.page-nav {
+  margin: 0 0 1.2rem;
+  color: var(--cyan);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+}
+
+.page-nav a:hover {
+  color: var(--gold);
+}
+
+.audits-header {
+  padding: 2.2rem;
+}
+
+.audit-token-list {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.audit-token-card {
+  padding: 1.2rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 1.2rem;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.audit-token-identity {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.audit-token-symbol {
+  display: grid;
+  place-items: center;
+  width: 3.2rem;
+  height: 3.2rem;
+  border: 1px solid rgba(255, 79, 216, 0.5);
+  border-radius: 1rem;
+  color: var(--pink);
+  font-family: "Orbitron", sans-serif;
+  font-weight: 800;
+  font-size: 1.4rem;
+}
+
+.audit-token-identity h3,
+.audit-token-identity p {
+  margin: 0;
+}
+
+.audit-token-identity h3 {
+  font-family: "Orbitron", sans-serif;
+}
+
+.audit-token-identity p,
+.audit-note {
+  color: var(--text-muted);
+}
+
+.audit-note {
+  position: relative;
+  z-index: 1;
+  margin: 1.2rem 0 0;
+  font-size: 0.95rem;
+}
+
 .social-grid {
   position: relative;
   z-index: 1;
@@ -648,6 +783,16 @@ button {
     grid-template-columns: 1fr;
   }
 
+  .audits-intro,
+  .audit-token-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .audits-header {
+    padding: 1.2rem;
+  }
+
   .ascii-footer {
     padding: 1rem;
   }
@@ -663,6 +808,10 @@ button {
   .social-link,
   .support-card,
   .copy-address {
+    transition: none;
+  }
+
+  .audit-cta {
     transition: none;
   }
 }
