@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="TAOT smart contract security review for the verified Base contract at 0x7f2f00e54dcaa8b248bdfd75da2ae859d4d8ff3e.">
+<title>TAOT Smart Contract Audit | sunerok.dev</title>
+<link rel="icon" type="image/x-icon" href="../../assets/favicon.ico">
+<link rel="stylesheet" href="../../assets/styles.css">
+<link rel="stylesheet" href="../../assets/audit-report.css">
+</head>
+<body>
+<div class="page-shell">
+  <div class="sunset-glow" aria-hidden="true"></div>
+  <div class="horizon-grid" aria-hidden="true"></div>
+  <div class="starfield" aria-hidden="true"></div>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <main class="wrapper report-page">
+    <nav class="page-nav no-print" aria-label="Main navigation"><a href="../">&larr; All audits</a><span aria-hidden="true"> / </span><a href="../../">Home</a></nav>
+
+    <article class="panel report-sheet">
+      <header class="report-hero">
+        <p class="section-kicker">Independent smart contract review / 01</p>
+        <h1>TAOT <span>Smart Contract Audit</span></h1>
+        <p class="report-deck">A focused review of the verified TAOT ERC-20 contract deployed on Base.</p>
+        <div class="report-metadata">
+          <div><span>Review date</span><strong>September 13, 2026</strong></div>
+          <div><span>Network</span><strong>Base</strong></div>
+          <div><span>Version</span><strong>1.0</strong></div>
+          <div><span>Scope</span><strong>TAOT.sol + inherited ERC-20 / AccessControl paths</strong></div>
+        </div>
+        <p class="contract-line"><span>Contract</span> <a href="https://basescan.org/address/0x7f2f00e54dcaa8b248bdfd75da2ae859d4d8ff3e#code">0x7f2f00e54dcaa8b248bdfd75da2ae859d4d8ff3e</a></p>
+        <div class="report-actions no-print">
+          <a class="audit-cta" href="./taot-security-review.pdf" download>Download PDF <span aria-hidden="true">&darr;</span></a>
+          <a class="report-secondary" href="https://basescan.org/address/0x7f2f00e54dcaa8b248bdfd75da2ae859d4d8ff3e#code" target="_blank" rel="noreferrer">View verified source on BaseScan <span aria-hidden="true">&nearr;</span></a>
+        </div>
+      </header>
+
+      <section class="report-section report-summary" aria-labelledby="summary-title">
+        <div class="report-heading"><span>01 / Executive summary</span><h2 id="summary-title">Clear design, bounded supply</h2></div>
+        <p>The reviewed TAOT contract is a compact ERC-20 implementation with a 250,000,000-token maximum supply on Base. The full 250,000,000 tokens were issued at deployment, and the observed Base supply remained at that ceiling when checked for this report. The contract's bridge functions are reserved for a possible future cross-chain flow; they are not open minting or burning functions.</p>
+        <p>Within this focused source review, we identified <strong>no high-, medium-, or low-severity code findings</strong>. The bridge role and administrator remain important operational trust points, explained below in plain language. This conclusion applies to the reviewed Base token contract, not to any future bridge implementation, other-chain contract, or investment outcome.</p>
+        <div class="severity-grid" aria-label="Findings by severity">
+          <div><strong>0</strong><span>High</span></div><div><strong>0</strong><span>Medium</span></div><div><strong>0</strong><span>Low</span></div><div><strong>2</strong><span>Operational notes</span></div>
+        </div>
+      </section>
+
+      <section class="report-section" aria-labelledby="scope-title">
+        <div class="report-heading"><span>02 / Scope &amp; method</span><h2 id="scope-title">What was checked</h2></div>
+        <p>We reviewed the explorer-verified <code>TAOT.sol</code> source, its use of OpenZeppelin ERC-20 and AccessControl, constructor supply and role assignment, external mint/burn and role-management entry points, and the publicly reported token supply. Explorer metadata identifies Solidity 0.8.34, optimization enabled with 200 runs, and no proxy implementation. This was a manual source and public-data review; it did not include a formal proof, full transaction-history reconstruction, deployed bridge system, multisignature configuration, or economic analysis.</p>
+        <p>Source verification was observed on both <a href="https://basescan.org/address/0x7f2f00e54dcaa8b248bdfd75da2ae859d4d8ff3e#code">BaseScan</a> (verified exact match) and <a href="https://base.blockscout.com/address/0x7f2f00e54dcaa8b248bdfd75da2ae859d4d8ff3e?tab=contract">Base Blockscout</a> (verified). These are the two explorers checked; this report does not claim verification on every explorer.</p>
+      </section>
+
+      <section class="report-section" aria-labelledby="mechanics-title">
+        <div class="report-heading"><span>03 / Contract mechanics</span><h2 id="mechanics-title">How the protections work</h2></div>
+        <div class="mechanics-grid">
+          <div class="mechanic"><span class="mechanic-number">01</span><h3>Maximum supply</h3><p><code>MAX_SUPPLY</code> is a constant of 250,000,000 tokens (18 decimals). The constructor rejects an initial supply above it, and <code>bridgeMint</code> rejects any mint that would make Base <code>totalSupply()</code> exceed it.</p></div>
+          <div class="mechanic"><span class="mechanic-number">02</span><h3>Bridge-only minting</h3><p><code>bridgeMint</code> is protected by <code>BRIDGE_ROLE</code>. Since the full supply was initially issued, it cannot mint more while Base supply remains at the cap. If tokens are burned and supply falls below the cap, a bridge-role account can reissue only within the newly available room.</p></div>
+          <div class="mechanic"><span class="mechanic-number">03</span><h3>Holder-approved burning</h3><p><code>bridgeBurnFrom</code> also requires <code>BRIDGE_ROLE</code>, and it spends the holder's ERC-20 allowance before burning. A bridge-role account cannot use this function to burn an unapproved holder balance.</p></div>
+          <div class="mechanic"><span class="mechanic-number">04</span><h3>Role management</h3><p><code>DEFAULT_ADMIN_ROLE</code> can add or revoke bridge-role accounts, including through inherited <code>grantRole</code> and <code>revokeRole</code>. This does not bypass the Base supply cap, but it makes administrator key security important.</p></div>
+        </div>
+      </section>
+
+      <section class="report-section" aria-labelledby="notes-title">
+        <div class="report-heading"><span>04 / Operational notes</span><h2 id="notes-title">What to understand about bridging</h2></div>
+        <div class="note-card"><strong>Bridge intent versus enforcement</strong><p>The stated purpose is to burn tokens during cross-chain transfers and reissue them on a destination chain while respecting the supply ceiling. This Base contract enforces a <em>Base-chain</em> cap and role restrictions. It does not itself verify a burn on another chain, match a mint to a particular burn, or prove a global supply cap across chains. Those guarantees would depend on a future bridge's separate design and operations.</p></div>
+        <div class="note-card"><strong>Privileged-key stewardship</strong><p>An administrator can grant <code>BRIDGE_ROLE</code> to another address. A bridge-role account can mint into any available Base supply headroom, whether or not this contract can see a corresponding cross-chain event. Secure key custody and monitored role changes matter if bridging is activated. These are transparent trust assumptions, not high-, medium-, or low-severity code defects found in this scoped review.</p></div>
+      </section>
+
+      <section class="report-section" aria-labelledby="team-title">
+        <div class="report-heading"><span>05 / Review team &amp; disclosure</span><h2 id="team-title">Human-led, AI-assisted</h2></div>
+        <p><strong>JustinVforVendetta (sunerok)</strong> provided the independent third-party review and findings. His public contribution record includes <a href="https://github.com/bitcoin/bitcoin/commit/4c2cc63d84dc1c8bae1b620f34188b7c20b70019">Bitcoin Core</a>, <a href="https://github.com/dogecoin/dogecoin/commit/be2ee04d5ff5bcc6019a4b00c5691c2229e395bf">Dogecoin Core</a>, and <a href="https://github.com/vergecurrency/verge">Verge Core</a>. These links document experience; those projects did not sponsor or endorse this report.</p>
+        <p><strong>AI-assisted analysis:</strong> Codex, using GPT-5.6 Sol as designated for this review. <a href="https://developers.openai.com/api/docs/models/gpt-5.6-sol">OpenAI Docs</a> lists a <strong>February 16, 2026 knowledge cutoff</strong> for GPT-5.6 Sol. That is a knowledge-cutoff date, <em>not</em> a verified last model-update or release date. No public last-update date for this session's model snapshot was established. AI assistance is not a professional credential, independent auditor, or substitute for human judgment.</p>
+      </section>
+
+      <section class="report-section" aria-labelledby="sources-title">
+        <div class="report-heading"><span>06 / Evidence &amp; limitations</span><h2 id="sources-title">Source trail</h2></div>
+        <ol class="report-sources">
+          <li><a href="https://basescan.org/address/0x7f2f00e54dcaa8b248bdfd75da2ae859d4d8ff3e#code">BaseScan verified contract source and constructor arguments</a>.</li>
+          <li><a href="https://base.blockscout.com/address/0x7f2f00e54dcaa8b248bdfd75da2ae859d4d8ff3e?tab=contract">Base Blockscout verified contract source</a> and <a href="https://base.blockscout.com/api/v2/tokens/0x7f2f00e54dcaa8b248bdfd75da2ae859d4d8ff3e">token supply data</a>.</li>
+          <li><a href="https://docs.openzeppelin.com/contracts/5.x/access-control">OpenZeppelin AccessControl documentation</a> and <a href="https://docs.openzeppelin.com/contracts/5.x/api/token/erc20">ERC-20 documentation</a>.</li>
+          <li><a href="https://developers.openai.com/api/docs/models/gpt-5.6-sol">OpenAI Docs: GPT-5.6 Sol model information</a>.</li>
+        </ol>
+        <p class="report-disclaimer">This report records a point-in-time, scoped assessment, not a guarantee that software, operators, bridges, or token markets are risk-free. The future cross-chain bridge was not in scope. Anyone integrating or buying a token should review the live contract, privileges, and their own risk exposure.</p>
+      </section>
+
+      <footer class="report-footer"><span>SUNEROK.DEV / TAOT / 2026-09-13</span><span>End of report</span></footer>
+    </article>
+  </main>
+</div>
+</body>
+</html>

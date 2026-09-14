@@ -628,6 +628,13 @@ button {
   color: var(--text-muted);
 }
 
+.audit-token-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
 .audit-note {
   position: relative;
   z-index: 1;

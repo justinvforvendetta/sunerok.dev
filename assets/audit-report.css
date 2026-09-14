@@ -1,0 +1,375 @@
+.report-page {
+  max-width: 1020px;
+}
+
+.report-sheet {
+  padding: clamp(1.4rem, 4vw, 3rem);
+}
+
+.report-sheet a:not(.audit-cta) {
+  color: var(--cyan);
+  text-decoration: underline;
+  text-decoration-color: rgba(125, 249, 255, 0.45);
+  text-underline-offset: 0.18em;
+}
+
+.report-sheet a:hover {
+  color: var(--gold);
+}
+
+.report-sheet a:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+.report-hero,
+.report-section,
+.report-footer {
+  position: relative;
+  z-index: 1;
+}
+
+.report-hero {
+  padding-bottom: 2.4rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.report-hero h1 {
+  margin: 0;
+  font-family: "Orbitron", sans-serif;
+  font-size: clamp(2.6rem, 7vw, 5rem);
+  line-height: 1.06;
+  letter-spacing: 0.04em;
+}
+
+.report-hero h1 span {
+  display: block;
+  color: var(--pink);
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  letter-spacing: 0.09em;
+  margin-top: 0.45rem;
+}
+
+.report-deck {
+  max-width: 40rem;
+  margin: 1.3rem 0 1.7rem;
+  color: var(--text-muted);
+  font-size: 1.2rem;
+}
+
+.report-metadata {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.report-metadata div {
+  padding: 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.8rem;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.report-metadata span,
+.contract-line span {
+  display: block;
+  color: var(--text-muted);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.report-metadata strong {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.96rem;
+  line-height: 1.3;
+}
+
+.contract-line {
+  margin: 1.2rem 0 0;
+}
+
+.contract-line a {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.report-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.report-secondary {
+  font-size: 0.9rem;
+}
+
+.report-section {
+  padding: 2rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.report-heading span {
+  color: var(--cyan);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.73rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.report-heading h2 {
+  margin: 0.4rem 0 1rem;
+  font-family: "Orbitron", sans-serif;
+  font-size: clamp(1.35rem, 3.5vw, 1.85rem);
+  line-height: 1.25;
+}
+
+.report-section p {
+  max-width: 72ch;
+  margin: 0.8rem 0 0;
+  font-size: 1.02rem;
+}
+
+.report-section code {
+  font-size: 0.84em;
+}
+
+.severity-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.7rem;
+  margin-top: 1.5rem;
+}
+
+.severity-grid div {
+  padding: 0.9rem;
+  border: 1px solid rgba(125, 249, 255, 0.26);
+  border-radius: 0.9rem;
+  background: rgba(125, 249, 255, 0.07);
+}
+
+.severity-grid strong {
+  display: block;
+  color: var(--cyan);
+  font-family: "Orbitron", sans-serif;
+  font-size: 1.9rem;
+  line-height: 1;
+}
+
+.severity-grid span {
+  display: block;
+  margin-top: 0.4rem;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.73rem;
+}
+
+.mechanics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.mechanic,
+.note-card {
+  padding: 1.2rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.mechanic-number {
+  color: var(--pink);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.78rem;
+}
+
+.mechanic h3 {
+  margin: 0.35rem 0 0;
+  color: var(--gold);
+  font-family: "Orbitron", sans-serif;
+  font-size: 1rem;
+}
+
+.mechanic p,
+.note-card p {
+  font-size: 0.95rem;
+}
+
+.note-card + .note-card {
+  margin-top: 0.8rem;
+}
+
+.note-card strong {
+  color: var(--gold);
+  font-family: "Orbitron", sans-serif;
+  font-size: 0.95rem;
+}
+
+.report-sources {
+  padding-left: 1.4rem;
+}
+
+.report-sources li {
+  margin: 0.55rem 0;
+  padding-left: 0.2rem;
+}
+
+.report-disclaimer {
+  padding: 1rem;
+  border-left: 3px solid var(--gold);
+  background: rgba(255, 212, 107, 0.07);
+}
+
+.report-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.4rem;
+  color: var(--text-muted);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+}
+
+@media (max-width: 700px) {
+  .report-metadata,
+  .severity-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mechanics-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 420px) {
+  .report-metadata,
+  .severity-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@page {
+  size: A4;
+  margin: 17mm 16mm;
+}
+
+@media print {
+  html,
+  body {
+    overflow: visible;
+    color: #172236;
+    background: #fff;
+    font-family: Arial, sans-serif;
+    font-size: 9.5pt;
+    line-height: 1.4;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .sunset-glow,
+  .horizon-grid,
+  .starfield,
+  .scanlines,
+  .no-print,
+  .report-sheet::before {
+    display: none !important;
+  }
+
+  .wrapper,
+  .report-page {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .report-sheet {
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: #fff;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+
+  .report-hero {
+    padding-bottom: 12mm;
+    border-color: #ced8e1;
+  }
+
+  .section-kicker,
+  .report-heading span {
+    color: #225c68;
+  }
+
+  .report-hero h1 {
+    font-size: 34pt;
+  }
+
+  .report-hero h1 span {
+    color: #934579;
+    font-size: 15pt;
+  }
+
+  .report-deck,
+  .report-metadata span,
+  .contract-line span,
+  .report-footer {
+    color: #536477;
+  }
+
+  .report-metadata div,
+  .mechanic,
+  .note-card,
+  .severity-grid div {
+    border-color: #d6e1e8;
+    background: #f7fafc;
+    break-inside: avoid;
+  }
+
+  .report-sheet a:not(.audit-cta) {
+    color: #225c68;
+    text-decoration-color: #225c68;
+  }
+
+  .report-section {
+    padding: 7mm 0;
+    border-color: #d6e1e8;
+  }
+
+  .report-section p {
+    font-size: 9.5pt;
+  }
+
+  .report-heading h2 {
+    font-size: 14pt;
+  }
+
+  .severity-grid strong,
+  .mechanic h3,
+  .note-card strong {
+    color: #225c68;
+  }
+
+  .mechanic-number {
+    color: #934579;
+  }
+
+  .report-disclaimer {
+    background: #fffaf0;
+    border-color: #bc8a24;
+  }
+
+  .report-heading,
+  .report-footer {
+    break-after: avoid;
+  }
+}
