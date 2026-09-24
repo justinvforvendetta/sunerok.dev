@@ -729,6 +729,28 @@ button {
     0 0 26px rgba(255, 79, 216, 0.12);
 }
 
+.site-legal {
+  position: relative;
+  z-index: 1;
+  margin: 1.2rem 0 0;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+.site-legal a {
+  color: var(--cyan);
+}
+
+.site-legal a:hover {
+  color: var(--gold);
+}
+
+.site-legal a:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+
 #cat-background {
   position: fixed;
   inset: 0;
