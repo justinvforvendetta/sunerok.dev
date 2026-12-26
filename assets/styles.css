@@ -177,7 +177,7 @@ button {
   grid-template-columns: minmax(0, 1fr) minmax(280px, 0.95fr);
   grid-template-areas:
     "hero hero"
-    "tags card";
+    "bio card";
   gap: 1.2rem;
   align-items: stretch;
   padding: 2.2rem;
@@ -185,6 +185,7 @@ button {
 }
 
 .hero-copy,
+.hero-bio,
 .identity-card,
 .chart-card,
 .repo-card,
@@ -229,6 +230,7 @@ button {
 }
 
 .hero-lead,
+.hero-bio,
 .muted,
 .identity-subtitle {
   color: var(--text-muted);
@@ -238,6 +240,14 @@ button {
   max-width: 34rem;
   margin: 1rem 0 0;
   font-size: 1.16rem;
+}
+
+.hero-bio {
+  grid-area: bio;
+  align-self: center;
+  max-width: 65ch;
+  margin: 0;
+  font-size: 1.1rem;
 }
 
 .hero-copy {
@@ -455,12 +465,30 @@ button {
   box-shadow: 0 0 24px rgba(125, 249, 255, 0.16);
 }
 
+.project-grid,
 .stats-grid,
 .support-grid {
   position: relative;
   z-index: 1;
   display: grid;
   gap: 1rem;
+}
+
+.project-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.project-grid .repo-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-top: auto;
+  padding-top: 1rem;
 }
 
 .stats-grid {
@@ -773,6 +801,7 @@ button {
   .hero-panel {
     grid-template-areas:
       "hero"
+      "bio"
       "card";
   }
 }
@@ -809,6 +838,7 @@ button {
     letter-spacing: 0.16em;
   }
 
+  .project-grid,
   .social-grid {
     grid-template-columns: 1fr;
   }
