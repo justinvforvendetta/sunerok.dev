@@ -744,17 +744,15 @@ button {
 }
 
 .ascii-graffiti {
-  display: inline-block;
-  min-width: max-content;
-  margin: 0;
+  position: relative;
+  width: max-content;
+  margin: 0 auto;
+  padding: 8px;
   white-space: pre;
-  font-family: "IBM Plex Mono", monospace;
-  font-size: clamp(0.42rem, 1vw, 0.82rem);
-  line-height: 1;
-  color: #ffcf73;
-  text-shadow:
-    0 0 16px rgba(255, 212, 107, 0.22),
-    0 0 26px rgba(255, 79, 216, 0.12);
+  font-family: "Courier New", Courier, monospace;
+  font-size: min(0.75rem, 1.35vw);
+  line-height: 1.17;
+  color: #fff;
 }
 
 .site-legal {
